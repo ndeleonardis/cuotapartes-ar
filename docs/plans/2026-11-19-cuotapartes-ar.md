@@ -106,7 +106,7 @@ El repo todavía no tiene `CLAUDE.md`. T1 lo crea con estas reglas, y cada una t
   2. Sumar el servicio al compose y levantarlo.
   3. Probar desde el contenedor de n8n: `/salud`, `/v1/estado` y `/v1/ultimo` con el código de IOLDOLAR.
 
-  Acá se cierra la pregunta abierta 1: la fila de IOLDOLAR se compara contra el valor del banco, para saber si la moneda del valor sale de `moneda` o de `moneda_fondo`. Si sale de `moneda_fondo`, se corrige la consulta de T5 con su test.
+  Acá se iba a cerrar la pregunta abierta 1 comparando la fila de IOLDOLAR contra el valor del banco. No decidió nada, porque en IOLDOLAR `moneda` y `moneda_fondo` dicen USD. El 2026-12-03 se decidió seguir con `moneda`, porque los fondos de LemonHouse traen la misma moneda en las dos columnas. Queda sin resolver el caso de las clases donde difieren: ver la sección 8 de la spec.
   Verificación: la señal de éxito 2 (averiguar el motivo de un "sin precio" con una sola consulta), con un código inexistente y con uno real. Depende de T10.
 - **T12. Guía de operación.** `docs/operar.md`, con cómo consultar a mano desde la VM, qué significa cada `estado`, cómo rotar una clave y cómo actualizar la imagen.
   Verificación: se sigue la guía una vez durante T11. Depende de T11.

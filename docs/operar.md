@@ -97,4 +97,12 @@ Si el servicio responde `503` con "Servicio sin datos", no llega a la base: mira
   select id, capturada_en, fecha_planilla, filas_datos from cafci.captura order by id desc limit 5;
   SQL
   ```
+  **Chequeo de moneda, a mano.** El servicio devuelve la moneda de la columna `moneda` y no la compara con `moneda_fondo`. Antes de sumar un código nuevo a LemonHouse, y de vez en cuando con los que ya usa, mirá que las dos coincidan. Cambiá la lista de códigos por los reales:
+  ```sql
+  select codigo_cafci, fondo, moneda, moneda_fondo
+  from cafci.cuotaparte_actual
+  where codigo_cafci in (1234, 5678) and moneda is distinct from moneda_fondo;
+  ```
+  Si devuelve filas, la moneda de esa clase no está confirmada. Este chequeo no es una guarda automática.
+
   La vista `cafci.cuotaparte_actual` toma, para cada clase, la versión de fecha más reciente. Si hay dos de la misma fecha, gana la última cargada. Por eso coincide con `/v1/ultimo` en la fecha, también cuando la CAFCI sirve un archivo viejo, como pasó en el feriado del 23/11/2026. Una diferencia que es a propósito: si la última fila de una clase trae un marcador (`(**)`) en vez de un valor, la vista la muestra sin valor y `/v1/ultimo` devuelve el último valor numérico con su fecha (C4).
