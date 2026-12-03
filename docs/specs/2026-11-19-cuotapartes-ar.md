@@ -101,5 +101,5 @@ Fusionados el 2026-12-03 desde `docs/changes/2026-11-24-vista-actual-por-fecha/s
 
 ## 8. Preguntas abiertas
 
-- **No bloqueante.** ¿El valor de una clase en dólares viene en dólares en la planilla, según la columna `moneda` o según `moneda_fondo`? Se confirma al implementar, con la fila de IOLDOLAR contra el valor que muestra el banco.
+- **Decidida el 2026-12-03.** ¿El valor de una clase en dólares viene en dólares en la planilla, según la columna `moneda` o según `moneda_fondo`? El servicio sigue usando `moneda`. Los fondos que usa LemonHouse (en ARS o USD) traen la misma moneda en las dos columnas, así que para ellos no hay ambigüedad. Queda sin resolver, a propósito, qué pasa con las 341 clases donde las dos difieren (medido el 2026-11-24): el servicio las devuelve con la moneda de `moneda`, sin comprobarla. Si LemonHouse suma un fondo de esas clases, se reabre.
 - **No bloqueante.** ¿Cuál es el tope de códigos por pedido y de días por rango? Se fija en el plan, con el pedido de la carga inicial (todos los fondos de LemonHouse desde el 19/10) como caso de referencia.

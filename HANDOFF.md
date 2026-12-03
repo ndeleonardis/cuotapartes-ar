@@ -10,7 +10,7 @@
 - **Cambio `vista-actual-por-fecha`** (T1 a T3 en el repo). La vista ordena por fecha en `db/esquema.sql` y en la base real. Comprobado el 2026-12-03 en la VM: `pg_get_viewdef` con el orden nuevo, 0 clases con fecha vieja (antes eran unas 3.806), y `ingesta` y `api_lectura` siguen leyendo la vista. La ingesta de las 23:00 corrió sin cortes del 26/11 al 02/12, con 4.320 a 4.334 filas por captura y 3.954 a 3.974 versiones nuevas por noche, igual que antes del cambio (3.946 a 3.975). Señal de éxito 2 cumplida. Aviso de `docs/operar.md` sacado.
 
 ## Abierto
-- **Moneda.** Para IOLDOLD, `moneda` y `moneda_fondo` dicen USD, así que el caso no decide la pregunta abierta 1. En la base hay 341 clases donde las dos columnas difieren (222 USD/ARS, 45 ARS/USD, 38 USB/USD, 27 USD/USB, 6 USB/ARS y 3 ARS/USB). Para confirmar que el valor sale de `moneda`, comparar clases del mismo fondo (Adcap Balanceado I, Adcap Renta Dólar, Alpha Latam). Si sale de `moneda_fondo`, se corrige `consultas.py` con su test.
+- **Moneda, decidida el 2026-12-03 sin cambiar código.** El servicio usa `moneda`. Los fondos que usa LemonHouse (ARS y USD) traen la misma moneda en `moneda` y en `moneda_fondo`. Sin resolver: 341 clases donde las dos columnas difieren (222 USD/ARS, 45 ARS/USD, 38 USB/USD, 27 USD/USB, 6 USB/ARS y 3 ARS/USB). Si LemonHouse suma un fondo de esas clases, se reabre. Para decidir cuál columna manda, comparar `valor_reexpresado_pesos / valor_mil_cuotapartes` con el dólar del día: cerca de 1 es que el valor está en pesos.
 - **`USB`.** Es una tercera moneda de la planilla (¿dólar cable?). Hoy sale como `desconocida`, a propósito.
 
 ## Falta, en orden
