@@ -97,4 +97,4 @@ Si el servicio responde `503` con "Servicio sin datos", no llega a la base: mira
   select id, capturada_en, fecha_planilla, filas_datos from cafci.captura order by id desc limit 5;
   SQL
   ```
-  La vista `cafci.cuotaparte_actual` toma la última versión **cargada** y no la de fecha más reciente. Si la CAFCI sirve un archivo viejo, como pasó en el feriado del 23/11/2026, puede no coincidir con `/v1/ultimo`. En ese caso el que acierta es el servicio.
+  La vista `cafci.cuotaparte_actual` toma, para cada clase, la versión de fecha más reciente. Si hay dos de la misma fecha, gana la última cargada. Por eso coincide con `/v1/ultimo` en la fecha, también cuando la CAFCI sirve un archivo viejo, como pasó en el feriado del 23/11/2026. Una diferencia que es a propósito: si la última fila de una clase trae un marcador (`(**)`) en vez de un valor, la vista la muestra sin valor y `/v1/ultimo` devuelve el último valor numérico con su fecha (C4).

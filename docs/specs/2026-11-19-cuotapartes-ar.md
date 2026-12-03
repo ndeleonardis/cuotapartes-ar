@@ -73,6 +73,15 @@ Ninguna fuente pública ofrece hoy una serie de cuotapartes con códigos estable
 - **C11 (P1).** DADO un pedido sin la credencial de un consumidor autorizado, o con una credencial inválida, CUANDO llega, ENTONCES se rechaza sin devolver ningún valor.
 - **C12 (P0).** DADO un valor guardado, CUANDO el servicio lo devuelve, ENTONCES tiene exactamente los mismos dígitos que la planilla, sin redondeos.
 
+### Valor actual en la base
+
+Fusionados el 2026-12-03 desde `docs/changes/2026-11-24-vista-actual-por-fecha/spec.md`. Son sobre la vista `cafci.cuotaparte_actual`, no sobre las rutas del servicio.
+
+- **C16 (P0).** DADO una clase con versiones de fechas distintas, cargadas en cualquier orden, CUANDO se consulta el valor actual en la base, ENTONCES devuelve la versión de fecha más reciente.
+- **C17 (P0).** DADO una clase con varias versiones de la misma fecha (revisiones), CUANDO se consulta el valor actual, ENTONCES devuelve la última cargada de esa fecha.
+- **C18 (P1).** DADO una clase con versiones con fecha y otras sin fecha, CUANDO se consulta el valor actual, ENTONCES gana la de fecha más reciente. DADO una clase que nunca tuvo fecha, ENTONCES aparece con su última versión cargada.
+- **C19 (P0).** DADO el cambio aplicado, CUANDO la ingesta lee la consulta y cuando los roles de la ingesta y del servicio la leen, ENTONCES siguen pudiendo leerla con los mismos permisos de antes.
+
 ### Futuro
 
 - **C13 (P2).** DADO un texto, CUANDO se busca, ENTONCES devuelve los fondos cuyo nombre o sociedad gerente lo contienen, con su código.

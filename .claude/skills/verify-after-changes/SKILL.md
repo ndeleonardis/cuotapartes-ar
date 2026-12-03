@@ -12,7 +12,7 @@ description: Verifica una implementación corriendo la suite de tests y llamando
 
 ## Pasos
 1. **Corré la suite de tests completa y `ruff check`.** Si algo falla, se arregla antes de seguir.
-2. **Levantá el servicio local** (`uv run uvicorn cuotapartes.app:app`) contra la base de prueba con datos inventados.
+2. **Levantá el servicio local** (`uv run uvicorn cuotapartes.app:crear_app --factory`, con `URL_BASE` y `CLAVES` en el entorno) contra la base de prueba con datos inventados.
 3. **Elegí 5 casos de prueba importantes** que cubran lo esencial.
    - Primero los criterios que el plan marcó como **solo manual**.
    - >=3 casos de éxito.
